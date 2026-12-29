@@ -14,6 +14,13 @@ vim.lsp.config["lua_ls"] = {
     -- }
 }
 
+vim.lsp.config["pylsp"] = {
+    cmd = { "pylsp", "--ws", "-v" },
+    filetypes = { "python" },
+    settings = {
+    },
+}
+
 vim.lsp.config["pyright"] = {
     cmd = { "pyright-langserver", "--stdio" },
     filetypes = { "python" },
@@ -58,6 +65,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
 
 
 -- enable the LSPs
+vim.lsp.enable("pylsp")
 -- vim.lsp.enable("lua_ls")
 vim.lsp.enable("pyright")
-vim.lsp.enable("ruff")
+-- vim.lsp.enable("ruff")
